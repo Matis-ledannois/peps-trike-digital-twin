@@ -1,12 +1,15 @@
 FROM ros:humble-ros-base
 
 ENV DEBIAN_FRONTEND=noninteractive
+ENV ROS_DISTRO=humble
 
 # Installation de Rvizz/rqt/outils de base
 RUN apt-get update && apt-get install -y \
-    ros-humble-rviz2 \
-    ros-humble-plotjuggler ros-humble-plotjuggler-ros \
-    ros-humble-rqt ros-humble-rqt-common-plugins \
-    ros-humble-ros2bag ros-humble-rosbag2*
+    ros-${ROS_DISTRO}-rviz2 \
+    ros-${ROS_DISTRO}-plotjuggler ros-${ROS_DISTRO}-plotjuggler-ros \
+    ros-${ROS_DISTRO}-rqt ros-${ROS_DISTRO}-rqt-common-plugins \
+    ros-${ROS_DISTRO}-ros2bag ros-${ROS_DISTRO}-rosbag2* \
+    ros-${ROS_DISTRO}-rviz-satellite
+    
 
-RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc
