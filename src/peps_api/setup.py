@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'backend'
+package_name = 'peps_api'
 
 setup(
     name=package_name,

@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'frontend'
+package_name = 'peps_nodes'
 
 setup(
     name=package_name,
