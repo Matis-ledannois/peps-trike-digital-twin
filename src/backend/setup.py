@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'trike_communication'
+package_name = 'backend'
 
 setup(
     name=package_name,
