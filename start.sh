@@ -7,6 +7,6 @@ docker run -it --rm \
     -e DISPLAY=$DISPLAY \
     -v /tmp/.X11-unix:/tmp/.X11-unix \
     -v /dev:/dev \
-    -v /home/$USER/ros2_peps-trike:/home/ros2\
+    -v /home/$USER/Documents/ros:/home/ros2\
     ros2-peps-trike
 
