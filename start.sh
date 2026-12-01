@@ -1,6 +1,8 @@
 #/bin/bash
 xhost +local:docker
 
+# Ajouter ça pour se connecter au GPS
+# --device=/dev/ttyUSB0 \
 docker run -it --rm \
     --name ros2_peps-trike \
     --net=host \

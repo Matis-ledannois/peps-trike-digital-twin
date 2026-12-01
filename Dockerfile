@@ -10,6 +10,10 @@ RUN apt-get update && apt-get install -y \
     ros-${ROS_DISTRO}-rqt ros-${ROS_DISTRO}-rqt-common-plugins \
     ros-${ROS_DISTRO}-ros2bag ros-${ROS_DISTRO}-rosbag2* \
     ros-${ROS_DISTRO}-rviz-satellite
+
+# Installation des drivers GPS
+RUN apt-get install -y \
+    ros-${ROS_DISTRO}-nmea-navsat-driver
     
 
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc
