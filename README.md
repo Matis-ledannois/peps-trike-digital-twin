@@ -40,6 +40,10 @@ Ou bien:
 ```sh
 rviz2
 ```
+> [!NOTE]
+> Dans rviz2, ajouter une visualisation de type `AerialMap`, mettre le topic à `/fix`, et object URI à `https://tile.openstreetmap.org/{z}/{x}/{y}.png`.
+
+
 > [!WARNING]
 > Le GPS ne fonctionne (quasiment) pas dans le Labo tel quel, il faut essayer d'ouvrir la fenêtre, attendre que la led `3D Fix` se mette à clignoter.
 
