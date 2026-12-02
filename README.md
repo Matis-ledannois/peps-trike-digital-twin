@@ -1,5 +1,12 @@
 # Commandes utiles
-## Lancer le conteneur Docker
+## Docker
+Construire le conteneur à partir du `Dockerfile`:
+```sh
+# En étant dans le repository
+docker build -t ros2-peps-trike ./
+```
+
+### Lancer le conteneur Docker
 En étant dans le repository
 ```sh
 ./start.sh
