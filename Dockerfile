@@ -1,6 +1,6 @@
 FROM ros:humble-ros-base
 
-ENV DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONrosTEND=noninteractive
 ENV ROS_DISTRO=humble
 
 # Installation de Rvizz/rqt/outils de base
