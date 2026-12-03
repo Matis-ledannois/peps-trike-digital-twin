@@ -26,7 +26,7 @@ docker ps
 Le GPS a tendance à apparaitre comme `/dev/ttyUSB0`, et a un débit de **115200**, pour le configurer:
 
 ```sh
-# relativement inutile
+# relativement inutile le driver ROS2 le fait déjà
 stty -F /dev/ttyUSB0 115200 raw
 ```
 
