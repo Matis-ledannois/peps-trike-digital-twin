@@ -60,3 +60,15 @@ ros2 topic echo /fix --field status.status
 ```
 - `-1`: pas de fix (pas de satellite trouvé)
 - `0`: fix trouvé (ou tout sauf -1 en fait je crois)
+
+## Sauvegarde des données
+### Enregistrer un topic
+Pour enregistrer un topic, on utilise la commande `ros2 bag`:
+```sh
+ros2 bag record /topic
+```
+
+Remplacer `/topic` par le topic que l'on souhaite enregistrer.
+> [!WARNING]
+> Faites attention à l'endroit ou vous vous trouvez, puisque cette commande va créer un dossier (ex: `rosbag2_YYYY_MM_DD_HH_MM_SS/`), et dans ce dernier la base de donnée en `.db3`. Il vaut mieux se déplacer dans le dossier dédié `bags/`.
+
