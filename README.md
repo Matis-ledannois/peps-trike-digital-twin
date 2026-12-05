@@ -72,3 +72,23 @@ Remplacer `/topic` par le topic que l'on souhaite enregistrer.
 > [!WARNING]
 > Faites attention à l'endroit ou vous vous trouvez, puisque cette commande va créer un dossier (ex: `rosbag2_YYYY_MM_DD_HH_MM_SS/`), et dans ce dernier la base de donnée en `.db3`. Il vaut mieux se déplacer dans le dossier dédié `bags/`.
 
+### Lire un topic enregistré
+La syntaxe est:
+```sh
+ros2 bag play chemin/vers/le/bag.db3
+```
+par exemple le chemin peut être `bags/rosbag2_2026_12_03-14_54_56/rosbag2_2026_12_03-14_54_56_0.db3`.
+
+### Cas particulier: visualiser des données GPS enregistrées sur rviz2
+Le driver GPS publie sur d'autres topic que `/fix` que nous n'avons malheureusement pas enregistré, ce qui provoque des erreurs sur rviz2 comme `[tf2::LookupException]: "map" passed to lookupTransform argument target_frame does not exist.`. 
+
+Pour contrer ce problème, écrire dans un second terminal (puisque le premier lit le topic):
+```sh
+ros2 run tf2_ros static_transform_publisher --frame-id map --child-frame-id gps
+```
+Dans un troisième terminal, lancer rviz2 avec la commande suivante:
+```sh
+ros2 run rviz2 rviz2 --ros-args -p use_sim_time:=true
+```
+
+Dans rviz2, mettre `target_frame` sur `map` (ou `gps` puisque les données sont les mêmes sur les deux topics), puis suivre les étapes expliquées précédemment.
