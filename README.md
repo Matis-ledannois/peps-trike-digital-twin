@@ -1,3 +1,16 @@
+# listes des Topics
+## interface front end
+- GPS : longitude / latitude
+- Vitesse : 
+- chronomètrage : euridice
+- nombre de tours : euridice
+- caméra : 
+- vibreur : 
+- drapeaux : rouges / jaunes 
+- replay : 
+
+
+
 # Commandes utiles
 ## Docker
 Construire le conteneur à partir du `Dockerfile`:
