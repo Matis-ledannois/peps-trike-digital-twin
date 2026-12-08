@@ -14,6 +14,9 @@ RUN apt-get update && apt-get install -y \
 # Installation des drivers GPS
 RUN apt-get install -y \
     ros-${ROS_DISTRO}-nmea-navsat-driver
+
+# Installation des librairies python
+RUN apt-get install -y python3-pip && pip3 install --no-cache-dir fastapi  "uvicorn[standard]"
     
 
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc
