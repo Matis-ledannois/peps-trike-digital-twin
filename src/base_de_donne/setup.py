@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'gestionDesDonee'
+package_name = 'base_de_donne'
 
 setup(
     name=package_name,
@@ -13,8 +13,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='root',
-    maintainer_email='root@todo.todo',
+    maintainer='foucault',
+    maintainer_email='foucault@todo.todo',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={
@@ -23,6 +23,7 @@ setup(
         ],
     },
     entry_points={
-        'console_scripts': [],
+        'console_scripts': [
+        ],
     },
 )
