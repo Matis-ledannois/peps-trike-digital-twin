@@ -13,6 +13,18 @@ class MinimalSubscriber(Node):
             self.listener_callback,
             10
         )
+        self.subscription = self.create_subscription(
+            String,
+            'fix',
+            self.listener_callback,
+            10
+        )
+        self.subscription = self.create_subscription(
+                    String,
+                    'vel',
+                    self.listener_callback,
+                    10
+                )
 
     def listener_callback(self, msg):
         self.get_logger().info(f'Reçu : "{msg.data}"')
@@ -24,4 +36,7 @@ def main(args=None):
     rclpy.spin(node)
     node.destroy_node()
     rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
 
