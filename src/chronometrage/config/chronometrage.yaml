@@ -1,0 +1,18 @@
+# Paramètres du nœud chronometrage.
+# La ligne de départ est PROVISOIRE : elle traverse le chemin de la balade GPS
+# du 3 décembre (bags/rosbag2_2026_12_03-14_54_56). À remplacer par les
+# coordonnées de la vraie ligne de départ de la piste.
+
+chronometrage:
+  ros__parameters:
+    topic_gps: "/fix"        # publié par nmea_navsat_driver
+    topic_tours: "/lap"      # message interfaces/msg/Lap
+    ligne_a_lat: 50.6327610
+    ligne_a_lon: 3.0497774
+    ligne_b_lat: 50.6328999
+    ligne_b_lon: 3.0499576
+    temps_min_tour: 10.0     # un tour plus court est impossible (anti-rebond)
+    sens_voulu: 0            # 0 = les deux sens ; 1 ou -1 = un seul sens
+    trou_max: 2.0            # coupure GPS (s) au-delà de laquelle un passage est « suspect »
+    vitesse_max: 15.0        # m/s ; au-delà, le point est un saut GPS
+    marge_bruit: 3.0         # m ; tolérance pour le tremblement du GPS
