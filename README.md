@@ -107,3 +107,8 @@ ros2 run rviz2 rviz2 --ros-args -p use_sim_time:=true
 ```
 
 Dans rviz2, mettre `target_frame` sur `map` (ou `gps` puisque les données sont les mêmes sur les deux topics), puis suivre les étapes expliquées précédemment.
+
+
+```
+python3 src/gps.py --ros-args -p port:=/dev/ttyUSB0 -p baud:=115200 -p ntrip_host:=caster.centipede.fr -p ntrip_port:=80 -p ntrip_mountpoint:=MELS00FRA7 -p ntrip_user:=centipede -p ntrip_password:=centipede
+```
