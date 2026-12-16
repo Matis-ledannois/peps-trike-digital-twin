@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEPS Trike, télémétrie</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header>
+  <div><h1>PEPS Trike, télémétrie</h1><p>Anneau cycliste du Stadium du Littoral, Grande-Synthe. <span id="info"></span></p></div>
+  <span id="source">Données fictives</span>
+  <strong id="flag">Piste libre</strong>
+</header>
+
+<main>
+  <section id="track">
+    <!-- Tracé schématique : à remplacer par un tour relevé au GPS -->
+    <svg viewBox="0 0 800 460" role="img" aria-label="Position des cyclistes sur la piste">
+      <path id="ring" d="M180 80 L590 60 Q710 60 720 170 L730 290 Q730 390 620 395 L200 410 Q80 410 75 300 L70 190 Q70 85 180 80 Z"/>
+      <line x1="400" y1="380" x2="400" y2="425"/>
+      <text x="400" y="447">Départ / arrivée</text>
+      <text x="700" y="50">Virage 1</text><text x="710" y="420">Virage 2</text>
+      <text x="90" y="440">Virage 3</text><text x="90" y="55">Virage 4</text>
+      <g id="dots"></g>
+    </svg>
+  </section>
+  <aside>
+    <table><thead><tr><th>Pos.</th><th>Cycliste</th><th>Tours</th><th>Dernier</th><th>Meilleur</th></tr></thead><tbody id="board"></tbody></table>
+  </aside>
+  <section id="detail">
+    <h2 id="name"></h2>
+    <dl id="stats"></dl>
+    <div id="flags">
+      <button data-flag="yellow">Drapeau jaune</button>
+      <button data-flag="red">Drapeau rouge</button>
+      <button data-flag="none">Retirer le drapeau</button>
+    </div>
+  </section>
+  <section id="history"><h2>Temps par tour</h2><ol id="laps"></ol></section>
+</main>
+
+<footer>
+  <input id="timeline" type="range" min="0" max="3600" value="1000" aria-label="Position dans la séance">
+  <button id="play">Pause</button>
+  <button data-jump="-30">-30 s</button><button data-jump="-5">-5 s</button>
+  <button data-jump="5">+5 s</button><button data-jump="30">+30 s</button>
+  <span id="rates"><button data-rate="1">1x</button><button data-rate="5">5x</button><button data-rate="10">10x</button><button data-rate="20">20x</button></span>
+  <output id="clock"></output>
+  <label>Rejouer la séance du <input id="date" type="date" value="2026-12-16"></label>
+  <button id="replay">Charger</button>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
